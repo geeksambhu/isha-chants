@@ -1,6 +1,6 @@
 # Isha Chants
 
-[![Build](https://github.com/OWNER/REPOSITORY/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPOSITORY/actions/workflows/ci.yml)
+[![Build](https://github.com/geeksambhu/isha-chants/actions/workflows/ci.yml/badge.svg)](https://github.com/geeksambhu/isha-chants/actions/workflows/ci.yml)
 
 A self-hosted Rust Alexa AudioPlayer skill and passwordless-by-default web player for chants. Each operator creates their own Alexa skill, supplies audio they are allowed to store and stream, and hosts the service. This repository contains **no recordings** and does not provide a shared public audio service.
 
@@ -143,7 +143,7 @@ make restart     # restart the systemd service
 ./scripts/smoke-test.sh https://your-host.example.org
 ```
 
-GitHub Actions runs the same format, lint, test, and build checks on pushes and pull requests. The badge at the top uses `OWNER/REPOSITORY`; replace those two placeholders after creating your repository.
+GitHub Actions runs format, lint, test, and build checks on pushes and pull requests. For your own fork, update the badge URL to your repository path.
 
 ## Safety and privacy
 
