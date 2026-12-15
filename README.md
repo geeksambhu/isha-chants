@@ -128,6 +128,21 @@ Keep the audio directory, catalog, database, and environment file readable only 
 
 For Cloudflare Tunnel, add a Public Hostname pointing to `http://127.0.0.1:8787`. Do not put Cloudflare Access, a browser challenge, or interactive authentication in front of `/alexa` or `/audio/`; Alexa must fetch them directly. The web player can be passwordless for a personal self-hosted collection; set the optional Basic credentials if its catalog and recordings should remain private.
 
+### Bounded logs on Raspberry Pi
+
+This service sends stdout and stderr to systemd-journald. Journald rotates its own binary journal files; do not run `logrotate` against journal files. The supplied drop-in caps volatile logs at 64 MiB, keeps at least 256 MiB free in the runtime journal filesystem, limits individual runtime files to 8 MiB, and retains at most 30 days. It also caps persistent journals at 128 MiB and reserves 1 GiB if persistent storage is enabled later. The config leaves the Pi's current `Storage=volatile` policy unchanged, avoiding persistent SD-card log writes. These are system-wide journal limits, so they bound Cloudflare Tunnel and other systemd service logs too.
+
+From the repository checkout on the Pi, install and verify the limits with:
+
+```sh
+make log-limits
+journalctl --disk-usage
+journalctl -u cloudflared -n 50 --no-pager
+journalctl -u isha-chants -n 50 --no-pager
+```
+
+The installer uses `sudo` to add `/etc/systemd/journald.conf.d/60-local-journal-limits.conf`, restart only journald, and vacuum archived entries to the size/age limits. The unit file already directs service output to journald and rate-limits bursts. The chant unit must be installed before its journal will contain service entries.
+
 ## Build, test, and operate
 
 ```sh
@@ -140,6 +155,7 @@ make sync        # download only entries with explicit permission metadata
 make status      # systemd status on this host
 make logs        # recent service journal
 make restart     # restart the systemd service
+make log-limits  # install bounded journald rotation/retention on this Pi
 ./scripts/smoke-test.sh https://your-host.example.org
 ```
 

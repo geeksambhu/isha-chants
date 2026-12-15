@@ -1,4 +1,4 @@
-.PHONY: setup build web-wasm test import models list sync verify run status logs restart smoke
+.PHONY: setup build web-wasm test import models list sync verify run status logs restart smoke log-limits
 
 DATA_DIR ?= data
 RECORDINGS ?= recordings
@@ -48,6 +48,9 @@ logs:
 
 restart:
 	sudo systemctl restart isha-chants
+
+log-limits:
+	./scripts/install-log-limits.sh
 
 smoke:
 	./scripts/smoke-test.sh
