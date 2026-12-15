@@ -175,7 +175,7 @@ async function load() {
   }
   try {
     const response = await fetch("/web/catalog", { credentials: "same-origin" });
-    if (response.status === 401) throw new Error("Sign in to use this private player.");
+    if (response.status === 401) throw new Error("Hosted recordings require the host's sign-in. Add your own files below to listen privately in this browser.");
     if (!response.ok) throw new Error("This private player is not enabled on the server yet.");
     const catalog = await response.json();
     tracks.push(...catalog);
