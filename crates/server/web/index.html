@@ -22,18 +22,19 @@
       <section class="intro" aria-labelledby="page-title">
         <div class="eyebrow"><span class="live-dot"></span> VAIRAGYA · SOUNDS OF ISHA</div>
         <h1 id="page-title">Let the chant<br><em>settle in.</em></h1>
-        <p class="intro-copy">Choose a chant, find a comfortable place, and listen at your own pace.</p>
+        <p class="intro-copy">A quiet place for chants you bring yourself. Play your own recordings in this browser, or listen to recordings your host has made available.</p>
         <a class="text-link" href="https://isha.sadhguru.org/en/blog/article/making-use-of-the-mystic-chants" target="_blank" rel="noreferrer">Read Isha’s notes on using the chants <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="player-layout" aria-label="Chant player">
         <div class="track-panel">
           <div class="panel-heading">
-            <div><span class="eyebrow muted">THE COLLECTION</span><h2>Choose a chant</h2></div>
+            <div><span class="eyebrow muted">YOUR LISTENING ROOM</span><h2>Personal chants</h2></div>
+            <div class="library-actions"><button id="clear-local" class="clear-library" type="button" hidden>Clear my files</button><label class="add-recordings">＋ Add recordings<input id="local-files" type="file" accept="audio/mpeg,audio/mp4,audio/aac,.mp3,.m4a,.aac" multiple></label></div>
             <label class="album-picker"><span class="sr-only">Album</span><select id="album-select" disabled><option>Vairagya — Reprise</option></select><span aria-hidden="true">⌄</span></label>
           </div>
           <div id="track-list" class="track-list" aria-live="polite"><p class="loading">Preparing the listening room…</p></div>
-          <p class="rights-note">Personal listening player. Recordings remain on the host and require private player access.</p>
+          <p class="rights-note">Files you add here stay in this browser and are not uploaded. To use a recording with Alexa, import it on your server and configure your own skill.</p>
         </div>
 
         <aside class="now-panel" aria-label="Now playing">
@@ -41,7 +42,7 @@
           <span class="eyebrow muted now-label">NOW PLAYING</span>
           <h2 id="now-title">Select a chant</h2>
           <p id="now-album" class="now-album">Vairagya — Reprise</p>
-          <p id="chant-detail" class="chant-detail">Choose a recording to see a short note from Isha.</p>
+          <p id="chant-detail" class="chant-detail">Choose a recording or add audio files from this device.</p>
           <a id="official-detail-link" class="text-link detail-link" href="https://isha.sadhguru.org/en/blog/article/mystic-chants-vairagya" target="_blank" rel="noreferrer">Official Isha notes <span aria-hidden="true">↗</span></a>
 
           <audio id="audio" preload="none"></audio>

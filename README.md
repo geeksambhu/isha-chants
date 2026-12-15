@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/OWNER/REPOSITORY/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPOSITORY/actions/workflows/ci.yml)
 
-A self-hosted Rust Alexa AudioPlayer skill and private web player for chants. Each operator creates their own Alexa skill, supplies audio they are allowed to store and stream, and hosts the service. This repository contains **no recordings** and does not provide a shared public audio service.
+A self-hosted Rust Alexa AudioPlayer skill and passwordless-by-default web player for chants. Each operator creates their own Alexa skill, supplies audio they are allowed to store and stream, and hosts the service. This repository contains **no recordings** and does not provide a shared public audio service.
 
 This is an independent community project and is not affiliated with or endorsed by Isha Foundation. Isha names and recordings remain their owners’ property. Permission to download or listen to a recording does not automatically grant permission to re-host it or stream it to other people. The permissions for Isha Vairagya recordings have not been established for redistribution; do not use `sync` or enable public downloads for those recordings without written authorization. See [Isha’s Vairagya page](https://isha.sadhguru.org/en/blog/article/mystic-chants-vairagya) and [download terms](https://isha.sadhguru.org/us/en/free-sadhguru-downloads/terms-conditions).
 
@@ -12,7 +12,7 @@ This is an independent community project and is not affiliated with or endorsed 
 - Continuous single-track repeat by default, plus pause, resume, stop, skip, finite cycles, and timers.
 - Local catalog with titles, albums, versions, aliases, checksums, and durations.
 - Import and verify audio you are authorized to use; no audio is bundled.
-- Private web player with repeat controls, seeking, short source notes, and signed download links.
+- Passwordless-by-default personal web player; add files directly from your device for browser-local playback, or import authorized files to your server for Alexa and signed downloads.
 - WebAssembly repeat controller; the browser’s native audio engine streams MP3/AAC files.
 - Cloudflare Tunnel or another HTTPS reverse proxy can expose the service without a public server certificate.
 
@@ -53,7 +53,7 @@ This is an independent community project and is not affiliated with or endorsed 
    - Set `PUBLIC_URL` to your HTTPS origin, without a path (for example `https://chants.example.org`).
    - Set your Alexa `ALEXA_SKILL_ID` and add your own hashed Alexa user ID to `ALEXA_USER_HASHES`.
    - Generate `MEDIA_SIGNING_KEY` locally with `openssl rand -base64 48`.
-   - Set `WEB_PLAYER_USER` and a unique `WEB_PLAYER_PASSWORD` of at least 24 characters to enable the private web player.
+   - Leave `WEB_PLAYER_USER` and `WEB_PLAYER_PASSWORD` blank for passwordless access. Set both to require HTTP Basic authentication.
 
    Keep `.env`, the database, `data/`, and recordings private. Do not paste credentials or raw Alexa request JSON into issues.
 
@@ -87,11 +87,15 @@ The skill must be separately certified and published before other Amazon account
 
 ## Catalog and audio
 
+### Use the web player with personal recordings
+
+Open the web player and choose **Add recordings**. Select MP3, M4A, or AAC files from your phone or computer. The browser saves those files in its local site storage and plays them without uploading. They remain available on that browser until you choose **Clear my files** or clear the browser's site data. The player supports seek, previous/next, repeat forever, finite repeat cycles, sleep timers, and browser media controls. For files to be available to Alexa or across devices, import them into the self-hosted service using the CLI below.
+
 `chants-cli import` accepts MP3, M4A, and AAC files. It preserves the source bytes, rejects corrupt media, deduplicates by SHA-256, and stores files under `data/audio/`. Add pronunciation alternatives to the track’s `aliases` array in `data/catalog.json`, then run `make models` again.
 
 The optional `chants-cli sync` downloader only fetches catalog entries explicitly marked with a non-empty `PersonalDownload` permission evidence URL. The checked-in catalog starts empty. Do not mark a file downloadable unless the license or rights holder permits local storage and streaming. No source URL or recording is included in this template.
 
-The web player’s download link is protected by the same Basic authentication as its catalog. It downloads the selected local file with a short-lived signed URL. Anyone who receives that signed URL can download that recording until it expires; protect the player credentials and only host recordings you are allowed to serve.
+The player catalog and download links are passwordless when both web credentials are blank. Set both credentials to protect them with HTTP Basic authentication. Downloads use short-lived signed URLs; anyone who receives a URL can download that recording until it expires. Passwordless mode makes the catalog and recordings reachable by anyone who can access the endpoint. Use it for a personal collection only when the endpoint and media are intended to be public, and only host recordings you are allowed to serve.
 
 ## Configuration
 
@@ -106,7 +110,7 @@ Copy `.env.example` to `.env`. Important settings:
 | `ALEXA_USER_HASHES` | Comma-separated SHA-256 hashes of allowed Alexa user IDs. |
 | `ALEXA_ENROLLMENT_MODE` | `hash-only` logs hashes for denied signed users; `off` disables enrollment logging. |
 | `MEDIA_SIGNING_KEY` | Base64-encoded random key of at least 32 bytes for expiring media URLs. |
-| `WEB_PLAYER_USER`, `WEB_PLAYER_PASSWORD` | Optional pair; both are required to enable the private web player. |
+| `WEB_PLAYER_USER`, `WEB_PLAYER_PASSWORD` | Leave both blank for passwordless access; set both to require HTTP Basic authentication. |
 
 ## Raspberry Pi and Cloudflare Tunnel
 
@@ -122,7 +126,7 @@ sudo systemctl enable --now isha-chants
 
 Keep the audio directory, catalog, database, and environment file readable only by the service account or administrator. Back up the database and authorized local media to encrypted storage.
 
-For Cloudflare Tunnel, add a Public Hostname pointing to `http://127.0.0.1:8787`. Do not put Cloudflare Access, a browser challenge, or interactive authentication in front of `/alexa` or `/audio/`; Alexa must fetch them directly. Keep the web player catalog protected by its own HTTP Basic credentials.
+For Cloudflare Tunnel, add a Public Hostname pointing to `http://127.0.0.1:8787`. Do not put Cloudflare Access, a browser challenge, or interactive authentication in front of `/alexa` or `/audio/`; Alexa must fetch them directly. The web player can be passwordless for a personal self-hosted collection; set the optional Basic credentials if its catalog and recordings should remain private.
 
 ## Build, test, and operate
 

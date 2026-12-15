@@ -171,22 +171,25 @@ fn same_bytes(left: &[u8], right: &[u8]) -> bool {
             == 0
 }
 
+fn web_authorized(headers: &HeaderMap, credentials: Option<&(String, String)>) -> bool {
+    credentials.is_none_or(|(username, password)| {
+        headers
+            .get(header::AUTHORIZATION)
+            .and_then(|value| value.to_str().ok())
+            .and_then(|value| value.strip_prefix("Basic "))
+            .and_then(|value| base64::engine::general_purpose::STANDARD.decode(value).ok())
+            .is_some_and(|credentials| {
+                let expected = format!("{username}:{password}");
+                same_bytes(&credentials, expected.as_bytes())
+            })
+    })
+}
+
 async fn web_catalog(State(app): State<Arc<App>>, headers: HeaderMap) -> Response {
     let Some(alexa) = &app.alexa else {
         return StatusCode::SERVICE_UNAVAILABLE.into_response();
     };
-    let Some((username, password)) = &app.web_credentials else {
-        return StatusCode::SERVICE_UNAVAILABLE.into_response();
-    };
-    let authorized = headers
-        .get(header::AUTHORIZATION)
-        .and_then(|value| value.to_str().ok())
-        .and_then(|value| value.strip_prefix("Basic "))
-        .and_then(|value| base64::engine::general_purpose::STANDARD.decode(value).ok())
-        .is_some_and(|credentials| {
-            let expected = format!("{username}:{password}");
-            same_bytes(&credentials, expected.as_bytes())
-        });
+    let authorized = web_authorized(&headers, app.web_credentials.as_ref());
     if !authorized {
         return Response::builder()
             .status(StatusCode::UNAUTHORIZED)
@@ -283,8 +286,12 @@ async fn main() -> anyhow::Result<()> {
     }
     let signer = MediaSigner::new(STANDARD.decode(std::env::var("MEDIA_SIGNING_KEY")?)?)?;
     let alexa = webhook::Alexa::from_environment()?;
-    let web_user = std::env::var("WEB_PLAYER_USER").ok();
-    let web_password = std::env::var("WEB_PLAYER_PASSWORD").ok();
+    let web_user = std::env::var("WEB_PLAYER_USER")
+        .ok()
+        .filter(|value| !value.trim().is_empty());
+    let web_password = std::env::var("WEB_PLAYER_PASSWORD")
+        .ok()
+        .filter(|value| !value.trim().is_empty());
     anyhow::ensure!(
         web_user.is_some() == web_password.is_some(),
         "web player username and password must be configured together"
@@ -336,6 +343,28 @@ async fn main() -> anyhow::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn web_player_is_open_without_credentials_and_checks_basic_auth_when_set() {
+        let headers = HeaderMap::new();
+        assert!(web_authorized(&headers, None));
+
+        let credentials = (
+            "listener".into(),
+            "a-long-password-value-with-32-bytes".into(),
+        );
+        assert!(!web_authorized(&headers, Some(&credentials)));
+
+        let value = base64::engine::general_purpose::STANDARD
+            .encode("listener:a-long-password-value-with-32-bytes");
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            header::AUTHORIZATION,
+            format!("Basic {value}").parse().unwrap(),
+        );
+        assert!(web_authorized(&headers, Some(&credentials)));
+    }
+
     #[tokio::test]
     async fn partial_stream_head_missing_and_expiration() {
         let directory = tempfile::tempdir().unwrap();
