@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/playback", "crates/alexa", "crates/catalog", "crates/media", "crates/server", "crates/cli"]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"

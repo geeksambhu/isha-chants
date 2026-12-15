@@ -1,0 +1,83 @@
+{
+  "manifest": {
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "sslCertificateType": "Wildcard",
+          "uri": "https://chants.example.org/alexa"
+        },
+        "interfaces": [
+          {
+            "type": "AUDIO_PLAYER"
+          }
+        ],
+        "locales": {},
+        "regions": {
+          "NA": {
+            "endpoint": {
+            "uri": "https://chants.example.org/alexa",
+              "sslCertificateType": "Wildcard"
+            }
+          },
+          "EU": {
+            "endpoint": {
+            "uri": "https://chants.example.org/alexa",
+              "sslCertificateType": "Wildcard"
+            }
+          },
+          "IN": {
+            "endpoint": {
+            "uri": "https://chants.example.org/alexa",
+              "sslCertificateType": "Wildcard"
+            }
+          },
+          "FE": {
+            "endpoint": {
+            "uri": "https://chants.example.org/alexa",
+              "sslCertificateType": "Wildcard"
+            }
+          }
+        }
+      }
+    },
+    "manifestVersion": "1.0",
+    "publishingInformation": {
+      "category": "RELIGION_AND_SPIRITUALITY",
+      "distributionCountries": [],
+      "isAvailableWorldwide": true,
+      "locales": {
+        "en-US": {
+          "name": "Isha Chants",
+          "summary": "Play meditation chants for personal practice.",
+          "description": "Choose a chant and listen through your Alexa device. Recordings are supplied by the independent skill operator.",
+          "examplePhrases": [
+            "Alexa, ask Isha Chants to play Shambho",
+            "Alexa, ask Isha Chants to play Nirvana Shatakam",
+            "Alexa, ask Isha Chants what is playing"
+          ],
+          "keywords": [
+            "chants",
+            "meditation",
+            "Sanskrit"
+          ]
+        },
+        "en-IN": {
+          "name": "Isha Chants",
+          "summary": "Play meditation chants for personal practice.",
+          "description": "Choose a chant and listen through your Alexa device. Recordings are supplied by the independent skill operator.",
+          "examplePhrases": [
+            "Alexa, ask Isha Chants to play Shambho",
+            "Alexa, ask Isha Chants to play Nirvana Shatakam",
+            "Alexa, ask Isha Chants what is playing"
+          ],
+          "keywords": [
+            "chants",
+            "meditation",
+            "Sanskrit"
+          ]
+        }
+      },
+      "testingInstructions": "Use an Echo associated with the developer account. Ask Alexa to open Isha Chants, then ask it to play Shambho. Pause, resume, and stop are available during playback."
+    }
+  }
+}

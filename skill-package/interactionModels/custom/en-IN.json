@@ -1,0 +1,219 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "intents": [
+        {
+          "name": "AMAZON.PauseIntent"
+        },
+        {
+          "name": "AMAZON.ResumeIntent"
+        },
+        {
+          "name": "AMAZON.StopIntent"
+        },
+        {
+          "name": "AMAZON.CancelIntent"
+        },
+        {
+          "name": "AMAZON.NextIntent"
+        },
+        {
+          "name": "AMAZON.PreviousIntent"
+        },
+        {
+          "name": "AMAZON.RepeatIntent"
+        },
+        {
+          "name": "AMAZON.HelpIntent"
+        },
+        {
+          "name": "AMAZON.FallbackIntent"
+        },
+        {
+          "name": "PlayChantIntent",
+          "samples": [
+            "play {chant}",
+            "start {chant}",
+            "{chant}"
+          ],
+          "slots": [
+            {
+              "name": "chant",
+              "type": "CHANT_NAME"
+            }
+          ]
+        },
+        {
+          "name": "PlayForCyclesIntent",
+          "samples": [
+            "play {chant} {cycles} times",
+            "repeat {chant} {cycles} times"
+          ],
+          "slots": [
+            {
+              "name": "chant",
+              "type": "CHANT_NAME"
+            },
+            {
+              "name": "cycles",
+              "type": "AMAZON.NUMBER"
+            }
+          ]
+        },
+        {
+          "name": "PlayForDurationIntent",
+          "samples": [
+            "play {chant} for {duration}"
+          ],
+          "slots": [
+            {
+              "name": "chant",
+              "type": "CHANT_NAME"
+            },
+            {
+              "name": "duration",
+              "type": "AMAZON.DURATION"
+            }
+          ]
+        },
+        {
+          "name": "PlayAllChantsIntent",
+          "samples": [
+            "play all chants"
+          ]
+        },
+        {
+          "name": "ListChantsIntent",
+          "samples": [
+            "list chants",
+            "what chants are available"
+          ]
+        },
+        {
+          "name": "NowPlayingIntent",
+          "samples": [
+            "what is playing",
+            "what chant is this"
+          ]
+        },
+        {
+          "name": "ShuffleChantsIntent",
+          "samples": [
+            "shuffle chants"
+          ]
+        },
+        {
+          "name": "LoopOnIntent",
+          "samples": [
+            "loop on",
+            "repeat continuously"
+          ]
+        },
+        {
+          "name": "LoopOffIntent",
+          "samples": [
+            "loop off",
+            "play once"
+          ]
+        }
+      ],
+      "invocationName": "isha chants",
+      "types": [
+        {
+          "name": "CHANT_NAME",
+          "values": [
+            {
+              "id": "8cb663255102ab5cdad3c78c",
+              "name": {
+                "synonyms": [
+                  "nirvana shatakam",
+                  "nirvana shatkam",
+                  "nirvana",
+                  "nirvana shatakam reprise"
+                ],
+                "value": "Nirvana Shatakam Reprise"
+              }
+            },
+            {
+              "id": "7f1fabfcb0b6e6a566cc7127",
+              "name": {
+                "synonyms": [
+                  "guru paduka",
+                  "guru paduka stotram",
+                  "guru paduka stotra",
+                  "guru paduka sthothram"
+                ],
+                "value": "Guru Paduka Stotram Reprise"
+              }
+            },
+            {
+              "id": "1203580495e03359b7801fe2",
+              "name": {
+                "synonyms": [
+                  "om namah shivaya",
+                  "aum namah shivaya",
+                  "om nama shivaya",
+                  "shivaya"
+                ],
+                "value": "Aum Namah Shivaya Reprise"
+              }
+            },
+            {
+              "id": "361e389e27789590b78565e8",
+              "name": {
+                "synonyms": [
+                  "shivaya parameshwaraya"
+                ],
+                "value": "Shivaya Parameshwaraya Reprise"
+              }
+            },
+            {
+              "id": "1e1039fc0822b8877fa00d1d",
+              "name": {
+                "synonyms": [
+                  "brahmananda swarupa",
+                  "brahmananda swaroopa",
+                  "brahma nanda",
+                  "brahmananda"
+                ],
+                "value": "Brahmananda Swaroopa Reprise"
+              }
+            },
+            {
+              "id": "194d199039d82e7ad2ec1194",
+              "name": {
+                "synonyms": [
+                  "shiva shambho",
+                  "shiv shambho"
+                ],
+                "value": "Shiva Shambho Reprise"
+              }
+            },
+            {
+              "id": "98f3cef16b435dbf6d4a4c6a",
+              "name": {
+                "synonyms": [
+                  "shambho",
+                  "shambo",
+                  "shambhu",
+                  "shamboo",
+                  "shambho chant"
+                ],
+                "value": "Shambho Reprise"
+              }
+            },
+            {
+              "id": "d9eec63a0a4c48a81a0138e0",
+              "name": {
+                "synonyms": [
+                  "yoga yoga yogeshwaraya"
+                ],
+                "value": "Yoga Yoga Yogeshwaraya Reprise"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
